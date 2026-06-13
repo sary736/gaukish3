@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гаухар ұзату тойы - қонақтар жауабы</title>
+  <style>
+    :root {
+      --ink: #fff8ef;
+      --muted: rgba(255, 248, 239, 0.74);
+      --panel: rgba(34, 27, 24, 0.42);
+      --panel-strong: rgba(255, 248, 239, 0.17);
+      --line: rgba(255, 255, 255, 0.32);
+      --gold: #c4933e;
+      --gold-light: #f0d39a;
+      --shadow: rgba(16, 11, 9, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(27, 20, 18, 0.5), rgba(27, 20, 18, 0.82)),
+        url("assets/images/hero-gaukhar.jpg") center top / cover fixed no-repeat;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(960px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 22px 14px 28px;
+    }
+
+    .hero,
+    .toolbar,
+    .guest-card,
+    .empty {
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 248, 239, 0.16), rgba(255, 248, 239, 0.07)),
+        var(--panel);
+      box-shadow: 0 22px 55px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 24px 18px 18px;
+      text-align: center;
+      animation: riseIn 700ms ease both;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 11vw, 68px);
+      font-weight: 400;
+      line-height: 0.98;
+      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.46);
+    }
+
+    .subtitle {
+      margin: 14px auto 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      min-height: 82px;
+      display: grid;
+      place-items: center;
+      padding: 12px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      background: rgba(255, 248, 239, 0.14);
+    }
+
+    .stat strong {
+      display: block;
+      color: #fffdf8;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 7vw, 42px);
+      line-height: 1;
+    }
+
+    .stat span {
+      margin-top: 7px;
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      animation: riseIn 700ms 90ms ease both;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 14px;
+      color: #fffdf8;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      outline: none;
+      background: rgba(255, 248, 239, 0.12);
+    }
+
+    input::placeholder {
+      color: rgba(255, 248, 239, 0.58);
+    }
+
+    button {
+      min-height: 46px;
+      padding: 0 16px;
+      color: #fffdf8;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #bd8734, #d7aa56);
+      box-shadow: 0 12px 30px rgba(90, 58, 22, 0.28);
+      cursor: pointer;
+    }
+
+    button.secondary {
+      color: var(--ink);
+      background: rgba(255, 248, 239, 0.14);
+      box-shadow: none;
+    }
+
+    .status {
+      min-height: 21px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .guest-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 15px;
+      animation: riseIn 580ms ease both;
+    }
+
+    .guest-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      opacity: 0.72;
+    }
+
+    .guest-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .guest-name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      color: #fff8ef;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      background: rgba(196, 147, 62, 0.48);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .badge.no {
+      background: rgba(160, 82, 76, 0.56);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta div {
+      min-height: 62px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      background: rgba(255, 248, 239, 0.1);
+    }
+
+    .meta span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .meta strong {
+      color: #fffdf8;
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .wish {
+      margin: 13px 0 0;
+      padding: 13px 14px;
+      color: rgba(255, 252, 247, 0.92);
+      border-left: 2px solid var(--gold-light);
+      border-radius: 0 12px 12px 0;
+      background: rgba(255, 248, 239, 0.1);
+      line-height: 1.55;
+    }
+
+    .empty {
+      margin-top: 14px;
+      padding: 24px 16px;
+      border-radius: 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .page {
+        width: min(430px, 100%);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-row,
+      .actions,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .guest-top {
+        display: grid;
+      }
+
+      .badge {
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="kicker">Қонақтар жауабы</p>
+      <h1>Гаухар</h1>
+      <p class="subtitle">Бұл бетте тойға келетін қонақтардың жауабы, кіммен келетіні және жазған тілектері көрінеді.</p>
+
+      <div class="stats" aria-label="Жауап статистикасы">
+        <div class="stat"><strong id="totalCount">0</strong><span>Барлығы</span></div>
+        <div class="stat"><strong id="comingCount">0</strong><span>Келеді</span></div>
+        <div class="stat"><strong id="notComingCount">0</strong><span>Келмейді</span></div>
+        <div class="stat"><strong id="peopleCount">0</strong><span>Адам саны</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Басқару">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Аты, жауабы, тілек бойынша іздеу">
+        <button id="refreshButton" type="button">Жаңарту</button>
+      </div>
+      <div class="actions">
+        <button id="downloadButton" type="button" class="secondary">CSV жүктеу</button>
+        <button id="copyButton" type="button" class="secondary">Тізімді көшіру</button>
+      </div>
+      <div class="status" id="statusText">Жауаптар жүктеліп жатыр...</div>
+    </section>
+
+    <section class="list" id="guestList" aria-live="polite"></section>
+    <div class="empty" id="emptyState" hidden>Әзірге жауап жоқ.</div>
+  </main>
+
+  <script>
+    const sharedWishesEndpoint = "https://script.google.com/macros/s/AKfycbzjL68GQXcMgIXGK_Icf6VzrFDXFSLBC6buk_sZL_htwgluHLmpWlrSCfp6J8ewuk9_9g/exec";
+    const guestList = document.querySelector("#guestList");
+    const emptyState = document.querySelector("#emptyState");
+    const searchInput = document.querySelector("#searchInput");
+    const refreshButton = document.querySelector("#refreshButton");
+    const downloadButton = document.querySelector("#downloadButton");
+    const copyButton = document.querySelector("#copyButton");
+    const statusText = document.querySelector("#statusText");
+    const totalCount = document.querySelector("#totalCount");
+    const comingCount = document.querySelector("#comingCount");
+    const notComingCount = document.querySelector("#notComingCount");
+    const peopleCount = document.querySelector("#peopleCount");
+    let guests = [];
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function normalize(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function getFilteredGuests() {
+      const query = normalize(searchInput.value);
+      if (!query) return guests;
+      return guests.filter((guest) => [
+        guest.name,
+        guest.coming,
+        guest.withWhom,
+        guest.count,
+        guest.wish,
+        guest.date
+      ].some((value) => normalize(value).includes(query)));
+    }
+
+    function updateStats() {
+      const total = guests.length;
+      const coming = guests.filter((guest) => normalize(guest.coming).includes("келем")).length;
+      const notComing = guests.filter((guest) => normalize(guest.coming).includes("келе алмай")).length;
+      const people = guests.reduce((sum, guest) => {
+        const value = Number.parseInt(guest.count, 10);
+        if (!Number.isFinite(value) || normalize(guest.coming).includes("келе алмай")) return sum;
+        return sum + value;
+      }, 0);
+
+      totalCount.textContent = total;
+      comingCount.textContent = coming;
+      notComingCount.textContent = notComing;
+      peopleCount.textContent = people;
+    }
+
+    function renderGuests() {
+      const filtered = getFilteredGuests();
+      updateStats();
+      guestList.innerHTML = "";
+      emptyState.hidden = filtered.length > 0;
+
+      filtered.forEach((guest, index) => {
+        const isNo = normalize(guest.coming).includes("келе алмай");
+        const card = document.createElement("article");
+        card.className = "guest-card";
+        card.style.animationDelay = `${Math.min(index * 45, 360)}ms`;
+        card.innerHTML = `
+          <div class="guest-top">
+            <h2 class="guest-name">${escapeHtml(guest.name || "Аты көрсетілмеген")}</h2>
+            <span class="badge${isNo ? " no" : ""}">${escapeHtml(guest.coming || "Жауап жоқ")}</span>
+          </div>
+          <div class="meta">
+            <div><span>Кіммен келеді</span><strong>${escapeHtml(guest.withWhom || "Көрсетілмеген")}</strong></div>
+            <div><span>Адам саны</span><strong>${escapeHtml(guest.count || "1")}</strong></div>
+            <div><span>Уақыты</span><strong>${escapeHtml(guest.date || "Көрсетілмеген")}</strong></div>
+          </div>
+          <p class="wish">${escapeHtml(guest.wish || "Тілек жазылмаған")}</p>
+        `;
+        guestList.appendChild(card);
+      });
+
+      const shown = filtered.length;
+      statusText.textContent = guests.length
+        ? `${shown} жауап көрсетіліп тұр. Соңғы жаңарту: ${new Date().toLocaleTimeString("kk-KZ", { hour: "2-digit", minute: "2-digit" })}`
+        : "Әзірге жауап жоқ.";
+    }
+
+    async function loadGuests() {
+      statusText.textContent = "Жауаптар жүктеліп жатыр...";
+      refreshButton.disabled = true;
+
+      try {
+        const response = await fetch(`${sharedWishesEndpoint}?action=list&t=${Date.now()}`);
+        if (!response.ok) throw new Error("Жауап жүктелмеді");
+        const data = await response.json();
+        guests = Array.isArray(data) ? data : data.guests || [];
+        renderGuests();
+      } catch (error) {
+        statusText.textContent = "Жүктеу сәтсіз болды. Google Apps Script сілтемесін және интернетті тексеріңіз.";
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    function toCsvRows(list) {
+      const rows = [
+        ["Аты-жөні", "Келу жауабы", "Кіммен келеді", "Адам саны", "Тілек", "Жауап уақыты"],
+        ...list.map((guest) => [guest.name, guest.coming, guest.withWhom, guest.count, guest.wish, guest.date])
+      ];
+
+      return rows.map((row) => row
+        .map((value) => `"${String(value || "").replace(/"/g, "\"\"")}"`)
+        .join(",")
+      ).join("\n");
+    }
+
+    function downloadCsv() {
+      const csv = "\ufeff" + toCsvRows(getFilteredGuests());
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "gaukhar-guests.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    async function copyList() {
+      const text = getFilteredGuests().map((guest, index) => (
+        `${index + 1}. ${guest.name || "Аты жоқ"} | ${guest.coming || "Жауап жоқ"} | ${guest.withWhom || "Кіммен келетіні жоқ"} | ${guest.count || "1"} адам | ${guest.wish || "Тілек жоқ"}`
+      )).join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        statusText.textContent = "Тізім көшірілді.";
+      } catch (error) {
+        statusText.textContent = "Көшіру мүмкін болмады. CSV жүктеу батырмасын қолданыңыз.";
+      }
+    }
+
+    refreshButton.addEventListener("click", loadGuests);
+    searchInput.addEventListener("input", renderGuests);
+    downloadButton.addEventListener("click", downloadCsv);
+    copyButton.addEventListener("click", copyList);
+
+    loadGuests();
+    setInterval(loadGuests, 30000);
+  </script>
+</body>
+</html>
